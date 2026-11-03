@@ -23,12 +23,12 @@
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",
-    "next": "16.4.2",
+    "next": "16.4.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.64.0",
+    "@cloudflare/vite-plugin": "1.67.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.6.5",
     "@types/react": "19.3.0",
@@ -37,14 +37,14 @@
     "@vitejs/plugin-rsc": "0.5.38",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.4.2",
-    "miniflare": "5.20261012.0-beta",
+    "eslint-config-next": "16.4.3",
+    "miniflare": "5.20261101.0-beta",
     "react-server-dom-webpack": "19.3.1",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
-    "vinext": "1.2.1",
-    "vite": "8.3.4",
-    "wrangler": "4.151.3"
+    "vinext": "1.3.1",
+    "vite": "8.3.5",
+    "wrangler": "4.156.1"
   },
   "overrides": {
     "brace-expansion@<1.1.21": "1.1.21",
@@ -56,7 +56,7 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "fsevents@2.3.3": true,
-    "workerd@1.20261012.1": true,
+    "workerd@1.20261101.1": true,
     "unrs-resolver@1.12.2": true
   }
 }
