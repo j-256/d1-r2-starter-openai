@@ -51,7 +51,7 @@
     "brace-expansion@>=4.0.0 <5.0.12": "5.0.12",
     "esbuild": "0.28.2",
     "fflate": "0.7.5",
-    "minimatch": "11.0.1"
+    "minimatch": "11.0.10"
   },
   "type": "module",
   "allowScripts": {
