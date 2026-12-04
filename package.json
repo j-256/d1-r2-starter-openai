@@ -34,7 +34,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
-    "@vitejs/plugin-rsc": "0.5.39",
+    "@vitejs/plugin-rsc": "0.5.41",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.6",
@@ -44,7 +44,7 @@
     "typescript": "5.9.3",
     "vinext": "1.4.7",
     "vite": "8.4.0",
-    "wrangler": "4.169.0"
+    "wrangler": "4.170.0"
   },
   "overrides": {
     "brace-expansion@<1.1.21": "1.1.21",
