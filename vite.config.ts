@@ -11,26 +11,17 @@ const { d1, r2 } = hostingConfig;
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env["CODEX_SANDBOX"] === "seatbelt";
 
-const localBindingConfig = {
-  main: "./worker/index.ts",
-  compatibility_flags: ["nodejs_compat"],
-  d1_databases: d1
-    ? [
-        {
-          binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+const localBindings = {
+  ...(d1
+    ? {
+        [d1]: {
+          type: "d1" as const,
+          name: "site-creator-d1",
+          id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
         },
-      ]
-    : [],
-  r2_buckets: r2
-    ? [
-        {
-          binding: r2,
-          bucket_name: "site-creator-r2",
-        },
-      ]
-    : [],
+      }
+    : {}),
+  ...(r2 ? { [r2]: { type: "r2" as const, name: "site-creator-r2" } } : {}),
 };
 
 export default defineConfig(async () => {
@@ -57,7 +48,15 @@ export default defineConfig(async () => {
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
-        config: localBindingConfig,
+        config: (config) => ({
+          ...config,
+          worker: {
+            ...config.worker,
+            entrypoint: "./worker/index.ts",
+            compatibilityFlags: ["nodejs_compat"],
+            env: { ...config.worker.env, ...localBindings },
+          },
+        }),
       }),
     ],
   };

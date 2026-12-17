@@ -39,6 +39,7 @@ next-env.d.ts
 /dist/
 /.vinext/
 /.wrangler/
+/.cloudflare/
 /.sites-runtime/
 /outputs/
 /work/
